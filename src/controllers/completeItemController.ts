@@ -1,8 +1,7 @@
 import { Request, Response } from 'express';
 import { TodoItem } from '../models/TodoItem';
 import { TodoItemModel } from '../models/TodoItem';
-
-let items: TodoItem[] = [];
+import { todos } from './todoController';
 
 export class CompleteItemController {
   static complete(req: Request, res: Response): void {
@@ -13,17 +12,19 @@ export class CompleteItemController {
       return;
     }
 
-    const index = items.findIndex((item) => item.id === id);
+    const index = todos.findIndex((item) => item.id === id);
     if (index === -1) {
       res.status(404).json({ error: 'Todo item not found' });
       return;
     }
 
-    items[index] = TodoItemModel.complete(items[index]);
-    res.json(items[index]);
+    todos[index] = TodoItemModel.complete(todos[index]);
+    res.json(todos[index]);
   }
 
   static seed(data: TodoItem[]): void {
-    items = data;
+    // Replace the shared array
+    todos.length = 0;
+    todos.push(...data);
   }
 }

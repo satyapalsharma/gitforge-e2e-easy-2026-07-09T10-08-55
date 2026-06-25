@@ -4,6 +4,8 @@ import { TodoItem, TodoItemModel } from '../models/TodoItem';
 // In-memory store for demonstration
 let todos: TodoItem[] = [];
 
+export { todos };
+
 export class TodoController {
   static add(req: Request, res: Response): void {
     const { title } = req.body;
