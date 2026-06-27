@@ -1,23 +1,20 @@
-// Placeholder for statistics
+import { TodoItem } from './models/TodoItem';
 
 export class Stats {
-  static totalTasks(): number {
-    // stub
-    return 0;
+  static totalTasks(items: TodoItem[]): number {
+    return items.length;
   }
 
-  static completedTasks(): number {
-    // stub
-    return 0;
+  static completedTasks(items: TodoItem[]): number {
+    return items.filter(item => item.completed).length;
   }
 
-  static pendingTasks(): number {
-    // stub
-    return 0;
+  static pendingTasks(items: TodoItem[]): number {
+    return items.filter(item => !item.completed).length;
   }
 
-  static averageCompletionRate(): number {
-    // stub
-    return 0;
+  static averageCompletionRate(items: TodoItem[]): number {
+    if (items.length === 0) return 0;
+    return this.completedTasks(items) / items.length;
   }
 }
