@@ -7,6 +7,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
+    "pretest": "npm install",
     "test": "npx jest"
   },
   "dependencies": {
